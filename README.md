@@ -1,6 +1,8 @@
-giBioinformatics Class (BIMM-143)
+Bioinformatics Class (BIMM-143)
 
-This repository is for my FA26 bioinformatics class at UC San Diego! \## Index of Material
+This repository is for my FA26 bioinformatics class at UC San Diego!
+
+## Index of Material
 
 My classwork [BIMM 143 at UC San Diego](https://f2lim-creator.github.io/bimm143/)
 
@@ -33,3 +35,7 @@ Class 16: Analyzing sequencing data in the Cloud (EXTRA CREDIT)
 Class 17: [Genome Informatics](class17/ECW8Thurs.pdf)
 
 Class 19: [Investigating Pertussis Resurgence](class19/class19.pdf)
+
+theme: jekyll-theme-minimal
+logo: https://bioboot.github.io/bimm143_F18/assets/img/logo.png
+title: Franchesca's Bioinformatics Class (BIMM143, Fall 2026) 
