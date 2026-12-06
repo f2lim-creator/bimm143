@@ -35,4 +35,4 @@ Class 17: [Genome Informatics](class17/ECW8Thurs.qmd)
 
 Class 19: [Investigating Pertussis Resurgence](class19/class19.qmd)
 
-https://bioboot.github.io/bimm143_F25/assets/img/logo.png
+
