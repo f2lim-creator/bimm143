@@ -36,4 +36,4 @@ Class 17: [Genome Informatics](class17/ECW8Thurs.pdf)
 
 Class 19: [Investigating Pertussis Resurgence](class19/class19.pdf)
 
-theme: jekyll-theme-minimal logo: <https://bioboot.github.io/bimm143_F18/assets/img/logo.png> title: Franchesca's Bioinformatics Class (BIMM143, Fall 2026)
+
