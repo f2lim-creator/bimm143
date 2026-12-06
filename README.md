@@ -1,10 +1,10 @@
-Bioinformatics Class (BIMM-143)
+#Bioinformatics Class (BIMM-143)
 
 This repository is for my FA26 bioinformatics class at UC San Diego!
 
 ## Index of Material
 
-My classwork [BIMM 143 at UC San Diego](https://f2lim-creator.github.io/bimm143/)
+My classwork [BIMM 143 at UC San Diego](https://bioboot.github.io/bimm143_F26/)
 
 Class 4: [First Steps into R](lab04/class04report1.pdf)
 
