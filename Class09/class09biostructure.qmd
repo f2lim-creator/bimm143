@@ -1,0 +1,161 @@
+---
+title: "Structural Bioinformatics Pt. 1"
+author: "Franchesca Lim (TSN: 200099296)"
+format: pdf
+---
+## Background
+
+The [PDB database] is the main repository of biomolecular structure information. Let's have a look at the composition of this database:
+
+Visit PDB and Click: 
+Analyze > PDB Statistics > Experimental Method > Summary
+
+We can "scrape" data from this page with the **datapasta** package that we can install from CRAN `install.packages("datapasta")` 
+
+Then "Addins > Paste as data.frame":
+
+```{r, echo=FALSE}
+pdb <- data.frame(
+  stringsAsFactors = FALSE,
+       check.names = FALSE,
+           Molecular.Type = c("Protein (only)",
+                              "Protein/Oligosaccharide","Protein/NA",
+                              "Nucleic acid (only)","Other","Oligosaccharide (only)",
+                              "Total"),
+         Xray = c(184731, 10716, 9341, 3216, 178, 11, 208193),
+                EM = c(25754, 4037, 7520, 347, 27, 1, 37686),
+               NMR = c(12904, 34, 288, 1599, 35, 6, 14866),
+       Integrative = c(365L, 8L, 27L, 3L, 4L, 0L, 407L),
+  Multiple.methods = c(232L, 11L, 8L, 15L, 0L, 1L, 267L),
+           Neutron = c(86L, 1L, 0L, 3L, 0L, 0L, 90L),
+             Other = c(32L, 0L, 0L, 1L, 0L, 4L, 37L),
+             Total = c(224104, 14807, 17184, 5184, 244, 23, 261546)
+       )
+
+pdb
+```
+
+>**Q1** What percentage of structures in the PDB are solved by X-Ray and Electron Microscopy.
+
+Find total number of structures in the PDB:
+```{r}
+pdb.total <- pdb$Total[pdb$Molecular.Type == "Total"]
+pdb.total
+```
+
+Final total number of XRay and Electron Microscopy: 
+```{r}
+pdb.XRay <- pdb$Xray[pdb$Molecular.Type == "Total"]
+pdb.XRay
+
+pdb.EM <- pdb$EM[pdb$Molecular.Type == "Total"]
+pdb.EM
+
+```
+
+Percentage of XRay and EM in the PDB:
+```{r}
+(pdb.XRay/pdb.total) * 100
+(pdb.EM/pdb.total) * 100
+```
+
+
+>**Q2** What proportion of structures in the PDB are protein?
+
+```{r}
+prot.ind <- pdb$Molecular.Type == "Protein (only)"
+pdb.ind <- pdb$Molecular.Type == "Total"
+
+pdb$Total[prot.ind]
+
+pdb$Total[pdb.ind]
+
+```
+```{r}
+pdb$Total[prot.ind] / pdb$Total[pdb.ind]
+```
+
+>**Q3** Skipped.
+
+
+### Visualizing the HIV-1 protease structure: The Mol-star viewer.
+
+This viewer is embeded into many never bioinformatics databases including the PDB and UniProt. The viewer is also accessible from its homepage: https://molstar.org
+
+![The HIV-Pr dimer bound to a drug molecule](1HSG.png)
+
+HIV protease (or HIV-PR for short) is critical HIV enzyme required for virus replication. It is an Aspartal protease, which means it uses Asp amino acid residues to cleave viral proteins. 
+
+![Protein with D25 and Important Water, closests to the drug](1HSGcomponent.png)
+
+
+![Molecular surface display of binding site/inhibitor](1HSGsmooth.png)
+
+
+## Bio3D in R
+
+The **bio3d** package is for structural bioinformatics and allows us to read structural data and perform bioinformatics analysis all within R itself: 
+
+```{r}
+library(bio3d)
+
+hiv <- read.pdb("1hsg")
+```
+
+```{r}
+hiv
+```
+
+```{r}
+head(hiv$atom)
+```
+
+```{r}
+pdbseq(hiv)
+```
+
+
+## Quick structure visualization in R
+
+We can use the new **bio3d.view** package to more easily view structures quickly in R.
+
+```{r}
+library(bio3dview)
+```
+
+
+```{r}
+#view.pdb(hiv)
+```
+
+![Screenshot of HIV in the 3D viewer](HIVscreenshot.png)
+
+## Predict the dynamics of ADK
+
+Let's read a new PDB strucuure of Adenylate Kinase and perform Normal mode analysis
+
+```{r}
+adk <- read.pdb("6s36")
+m <-  nma(adk)
+plot(m)
+```
+
+Also make a little molecular moview (trajectory) for viewing in Mol-star
+
+```{r}
+mktrj(m, file="adk_m7.pdb")
+```
+
+```{r}
+#view.nma(m)
+```
+
+![Screenshot of ADK from Mol-star viewer](ADKscreenshot.png)
+
+
+![3D Structure of ADK, sourced from Adk PDB file](ADK_M7.PDB.png)
+
+
+
+
+

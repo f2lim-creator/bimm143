@@ -1,0 +1,92 @@
+---
+title: "Class06 Homework Q6"
+author: "Franchesca Lim (TSN: 200099296)"
+format: html
+editor: visual
+---
+
+> Writing the code to install the necessary packages:
+
+```{r}
+install.packages("bio3d")
+```
+
+
+>***Q6** How would you generalize this original code above to work with any set of input protein structures?
+
+```{r}
+# Can you improve this analysis code?
+library(bio3d)
+s1 <- read.pdb("4AKE") # kinase with drug
+s2 <- read.pdb("1AKE") # kinase no drug
+s3 <- read.pdb("1E4Y") # kinase with drug
+
+s1.chainA <- trim.pdb(s1, chain="A", elety="CA")
+s2.chainA <- trim.pdb(s2, chain="A", elety="CA")
+s3.chainA <- trim.pdb(s1, chain="A", elety="CA")
+
+s1.b <- s1.chainA$atom$b
+s2.b <- s2.chainA$atom$b
+s3.b <- s3.chainA$atom$b
+
+plotb3(s1.b, sse=s1.chainA, typ="l", ylab="Bfactor")
+plotb3(s2.b, sse=s2.chainA, typ="l", ylab="Bfactor")
+plotb3(s3.b, sse=s3.chainA, typ="l", ylab="Bfactor")
+```
+
+**Goal:** Condense the code, and make sure the output remains the same..
+
+By creating my own function which should universally work for any protein
+
+```{r}
+analyze.protein <- function(pdb_id) {
+
+  # Read the protein structure
+  protein <- read.pdb(pdb_id)
+
+  # Keep only alpha-carbon atoms from chain 
+  protein_ca <- trim.pdb(protein, chain = "A", elety = "CA")
+  # Extract and plot B-factor values
+  b_factors <- protein_ca$atom$b
+  plotb3(
+    b_factors,
+    sse = protein_ca,
+    typ = "l",
+    ylab = "B-factor",
+    main = paste("Protein:", pdb_id)
+  )
+  # Return the B-factor values
+  return(b_factors)
+}
+
+```
+
+Putting the function to work: 
+
+```{r}
+library(bio3d)
+
+# Analyze the first protein
+b4AKE <- analyze.protein("4AKE")
+
+# Analyze the second protein
+b1AKE <- analyze.protein("1AKE")
+
+# Analyze a third protein
+b1E4Y <- analyze.protein("1E4Y")
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

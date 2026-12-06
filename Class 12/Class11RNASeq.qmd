@@ -1,0 +1,249 @@
+---
+title: "Class 12: Transcriptomics and the analysis of RNA-Seq data"
+author: "Franchesca Lim (200099296)"
+format: pdf
+---
+
+## Background
+
+Today we will do our first RNASeq analysis of a dataset from a study of a common synthetic glucorticoid, called dexamethasone, on airway smooth muscle cells. 
+
+## Data Import 
+
+There are two input CSV files to read, the first is so-colled "counts" data and the second is metadata about the design of the experiment (i.e. the columns in "counts"):
+
+```{r}
+counts <-  read.csv("airway_scaledcounts.csv", row.names = 1)
+metadata <- read.csv("airway_metadata.csv")
+```
+
+```{r}
+head(counts)
+```
+
+```{r}
+head(metadata)
+```
+
+
+>**Q1.** How many genes are in this dataset? 
+
+```{r}
+nrow(counts)
+```
+
+>**Q2.** How many ‘control’ cell lines do we have? 
+
+```{r}
+sum(metadata$dex == "control" )
+```
+
+## Analysis 
+
+```{r}
+head(counts)
+```
+
+
+## Our Plan
+
+We want to compare "control" vs "treated" (i.e. no drug vs drug experiments). We can calculate the mean count value for every gene (rows) in all 4 "control" experiemnts and compare it to the mean "count" value in all "treated" experiments (columns). 
+
+1. Extract all "control" columns 
+
+```{r}
+control.inds <- metadata$dex == "control"
+```
+
+```{r}
+control.counts <- counts[,control.inds]
+dim(control.counts)
+```
+
+2. Calculate the mean for each row (gene) of these columns 
+
+```{r}
+control.mean <- rowMeans(control.counts)
+head(control.mean)
+```
+
+>**Q3.** How would you make the above code in either approach more robust? Is there a function that could help here?
+
+We can use the `rowMeans()` function so one missing value won't turn an entire gene's mean to NA.
+
+>**Q4.** Do the same for "treated" to get a `treated.mean`
+
+```{r}
+treated.inds <- metadata$dex == "treated"
+treated.counts <- counts [,treated.inds]
+treated.mean <- rowMeans(treated.counts)
+head(treated.mean)
+```
+
+For easy book-keeping lets store these two mean values together in one `data.frame` called `mycounts`
+
+```{r}
+meancounts <- data.frame(control.mean, treated.mean)
+```
+
+>**Q5.** Make a plot with base R or ggplot2 of treated vs control
+
+```{r}
+library(ggplot2)
+
+ggplot(meancounts, aes(control.mean, treated.mean)) +
+  geom_point(alpha = 0.2)
+```
+
+>**Q6**. Re-plot/re-draw these on a log-log axis scale.
+
+```{r}
+library(ggplot2)
+
+ggplot(meancounts, aes(control.mean, treated.mean)) +
+  geom_point(alpha = 0.2) +
+  log(meancounts)
+```
+
+We can compare the mean values of treated and control in terms of "log fold change values". Typically we use log2 units of "treated/control": 
+
+```{r}
+log2(20/40)
+```
+The negative value means that the drug caused the gene expression to go **down** (down regulation). 
+
+```{r}
+log2(20/20)
+```
+A value of zero indicates that there is no change in the gene expression. 
+
+and expression being twice as much (x2) will be 1 (up regulation).
+
+Let's add our Log2 Fold Change `log2fc` values to our `meancounts` data frame. 
+
+```{r}
+meancounts$log2fc <- log2( meancounts$treated.mean/
+                          meancounts$control.mean )
+head(meancounts)
+```
+
+
+A common threshold value for calling a gene "up regulated" is a log2fc value of +2. For "down regulated" it is -2. It means four times the difference in gene regulation (which is a lot.. trust). 
+
+First filter out zero count genes - as we can't say anything about them if we dont have any count data for them.
+
+```{r}
+zero.vals <- which(meancounts[,1:2]==0, arr.ind=TRUE)
+
+to.rm <- unique(zero.vals[,1])
+mycounts <- meancounts[-to.rm,]
+head(mycounts)
+```
+
+>**Q7.** What is the purpose of the `arr.ind` argument in the `which()` function call above? Why would we then take the first column of the output and need to call the `unique()` function?
+
+The argument will return the exact row and column positions of every zero value. This beats having a single flat vector of numbers. 
+
+> **Q8**. How many genes are "up regulated" at +2 or above? 
+
+```{r}
+up.ind <- mycounts$log2fc > 2
+down.ind <- mycounts$log2fc < (-2)
+sum(up.ind == TRUE)
+```
+
+
+## DESeq2 Analysis
+
+Let's do this properly and put a P-value on these differences to keep our inner stats nerd happy!
+
+```{r, message = FALSE}
+library(DESeq2)
+```
+
+To use DESeq2 we need to have our input data (our `counts` and `metadata`) stored together in a specific format that DESeq uses. 
+
+```{r}
+# Set up for DESeq
+dds <-DESeqDataSetFromMatrix(countData= counts,
+                             colData = metadata, 
+                             design = ~dex)
+```
+
+Now we can run the main analysis with the `DESeq()` function: 
+
+```{r}
+ dds <- DESeq(dds)
+dds
+```
+
+We can get out main results table from this `dds` object with the `results` function:
+```{r}
+res <-  results(dds)
+head(res)
+```
+
+## Summary figure 
+
+A common plot in this type of work combines log2fc values and adjusted P-values together into one figure to highlight genes to focus on that both change allot in expression values and that change is significant. Some call this a volcano plot. 
+
+```{r}
+ggplot(res) +
+  aes(log2FoldChange, padj) +
+  geom_point()
+```
+
+```{r}
+ggplot(res) +
+  aes(log2FoldChange, -log(padj)) +
+  geom_point() +
+  geom_vline(xintercept = -2, color = "red") +
+  geom_vline(xintercept = +2, color = "red") +
+  geom_hline(yintercept = -log(0.005), color = "red")
+  labs(title = "Plotting Fold Change vs adj. p-value")
+```
+
+Putting on color
+
+```{r}
+# Setup our custom point color vector 
+mycols <- rep("gray", nrow(res))
+mycols[ abs(res$log2FoldChange) > 2 ]  <- "red" 
+
+inds <- (res$padj < 0.01) & (abs(res$log2FoldChange) > 2 )
+mycols[ inds ] <- "blue"
+
+# Volcano plot with custom colors 
+plot( res$log2FoldChange,  -log(res$padj), 
+ col=mycols, ylab="-Log(P-value)", xlab="Log2(FoldChange)" )
+
+# Cut-off lines
+abline(v=c(-2,2), col="gray", lty=2)
+abline(h=-log(0.1), col="gray", lty=2)
+```
+
+(Homework) YOUR TURN: color the plot to clearly highlight the subset of genes that we will take forward next day to further analysis, in **ggplot2**. 
+
+```{r}
+ggplot(res, aes(x = log2FoldChange, y = -log(padj), color = mycols)) +
+  geom_point(shape = 1) + 
+  scale_color_identity() + 
+  geom_vline(xintercept = c(-2, 2), color = "gray", linetype = "dashed") +
+  geom_hline(yintercept = -log(0.1), color = "gray", linetype = "dashed") +
+  labs(
+    x = "Log2(FoldChange)",
+    y = "-Log(P-value)"
+  ) +
+  theme_classic()
+```
+
+
+## Save our results so far 
+
+```{r}
+write.csv(res, file = "deseq_results.csv")
+```
+
+
+
+

@@ -1,0 +1,245 @@
+---
+title: "Class 10: Candy Mini Project"
+author: "Franchesca Lim (TSN: 200099296)"
+format: pdf
+---
+
+
+## Importing Candy Data
+
+```{r}
+candy_file <- "candy-data.csv"
+
+candy = read.csv(candy_file, row.names= 1)
+head(candy)
+```
+
+### What is in the dataset? 
+
+>**Q1** How many differnet candy types are in this dataset? 
+
+```{r}
+row.names(candy)
+```
+
+```{r}
+nrow(candy)
+```
+
+
+>**Q2** How many fruity candy types are in the dataset? 
+
+```{r}
+sum(candy$fruity)
+```
+
+### What is your favorite candy? 
+
+```{r}
+# Example code, follow this syntax structure
+candy["Twix", ]$winpercent
+```
+
+>**Q3** What is your favorite candy (other than Twix) in the dataset and what is it’s `winpercent` value?
+
+```{r}
+candy["Reese's Peanut Butter cup",]$winpercent
+```
+
+>**Q4** What is the `winpercent` value for “Kit Kat”?
+
+```{r}
+candy["Kit Kat",]$winpercent
+```
+
+
+>**Q5** What is the `winpercent` value for “Tootsie Roll Snack Bars”?
+
+```{r}
+candy["Tootsie Roll Snack Bars",]$winpercent
+```
+
+#### **Side-note**: the skimr::skim() function
+
+```{r}
+library("skimr")
+skim(candy)
+```
+
+>**Q6** Is there any variable/column that looks to be on a different scale to the majority of the other columns in the dataset?
+
+Based on the histogram metric, the variables sugarpercent, pricepercent, and winpercent are scaled differently in comparison to the other categories. 
+
+>**Q7** What do you think a zero and one represent for the `candy$chocolate` column?
+
+```{r}
+candy$chocolate
+```
+The zero and the one is a binary metric to describe if the candy is chocolate or not chocolate.
+
+### Exploratory Analysis
+
+>**Q8** Plot a histogram of winpercent values using both base R and ggplot2.
+
+```{r}
+hist(candy$winpercent)
+```
+
+
+>**Q9.** Is the distribution of winpercent values symmetrical?
+
+The winpercent values is not exactly symmetrical, it is slightly skewed to the right. 
+
+>**Q10.** Is the center of the distribution above or below 50%?
+
+```{r}
+mean(candy$winpercent)
+```
+
+```{r}
+summary(candy$winpercent)
+```
+Centrality of the distribution (median) is below 50%.
+
+
+>**Q11.** On average is chocolate candy higher or lower ranked than fruit candy?
+
+```{r}
+choc.inds <- candy$chocolate == 1
+choc.win <- candy[choc.inds,]$winpercent
+
+summary(choc.win)
+```
+
+```{r}
+fruit.inds <- candy$fruity == 1
+fruit.win <- candy[fruit.inds,]$winpercent
+
+summary(fruit.win)
+```
+
+
+>**Q12.** Is this difference statistically significant?
+ 
+We perform a `t.test` of the `fruit.win` and `choc.win` vectors to see if the difference in the means is significant: 
+
+```{r}
+t.test(choc.win, fruit.win)
+```
+
+The difference of the means are significant (between 60.92 and 44.12). 
+
+### Overall Candy Rankings 
+
+>**Q13.** What are the five least liked candy types in this set?
+
+```{r}
+head(candy[order(candy$winpercent),], n=5)
+
+```
+
+>**Q14.** What are the top 5 all time favorite candy types out of this set?
+
+```{r}
+head(candy[rev(order(candy$winpercent)),],n=5)
+
+```
+
+>**Q15.** Make a first barplot of candy ranking based on `winpercent` values.
+
+```{r}
+library(ggplot2)
+
+ggplot(candy) +
+  aes(winpercent, rownames(candy)) +
+  geom_col()
+
+```
+
+
+>**Q16.** This is quite ugly, use the `reorder()` function to get the bars sorted by `winpercent`?
+
+```{r}
+library(ggplot2)
+
+ggplot(candy) +
+  aes(winpercent, 
+      reorder(rownames(candy),winpercent)) +
+  geom_col()
+```
+
+### Adding some color
+
+```{r}
+my_cols=rep("black", nrow(candy))
+my_cols[as.logical(candy$chocolate)] = "chocolate"
+
+my_cols[as.logical(candy$bar)] = "brown"
+
+my_cols[as.logical(candy$fruity)] = "red"
+my_cols
+```
+
+```{r}
+ggplot(candy) + 
+  aes(winpercent, reorder(rownames(candy),winpercent)) +
+  geom_col(fill=my_cols) +
+  ylab("")
+```
+
+>**Q17.** What is the worst ranked chocolate candy?
+
+The worst ranked chocolate candy are Sixlets. 
+
+>**Q18.** What is the best ranked fruity candy?
+
+The bested ranked fruity candy is Starburst. 
+
+
+## Taking a look at `pricepercent`
+
+```{r}
+library(ggrepel)
+
+ggplot(candy) +
+  aes(winpercent, pricepercent, label = rownames(candy)) +
+  geom_point(cols=my_cols) + 
+  geom_text_repel(col=my_cols)
+```
+
+## Exploring the correlation structure
+
+```{r}
+cij <- cor(candy)
+cij
+```
+
+```{r}
+library(corrplot)
+
+corrplot(cij)
+```
+
+### PCA 
+
+```{r}
+pca <- prcomp(candy, scale = TRUE)
+summary(pca)
+```
+
+```{r}
+ggplot(pca$x) +
+  aes(PC1, PC2) +
+  geom_point(col=my_cols)
+```
+
+```{r}
+pca$rotation
+```
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1, row.names(pca$rotation)) +
+  geom_col()
+```
+

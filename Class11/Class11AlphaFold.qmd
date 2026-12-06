@@ -1,0 +1,272 @@
+---
+title: "Class 11: AlphaFold Analysis"
+author: "Franchesca Lim (TSN: 200099296)"
+format: pdf
+---
+
+## Background
+
+We ran 3 AlphaFold2 predictions,
+
+- HIV-PR_monomer
+- HIV_PR_dimer
+- My find-a-gene protein sequence
+
+Here we analyze the resulting models and make some dianostic plots that inform on model readibility.
+
+## 1. HIV-PR Monomer 
+
+```{r}
+pdb_files <- list.files(path="HIV_monomer_94b5b/",
+           full.names = T,
+           pattern=".pdb")
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, fit = TRUE, exefile="msa")
+pdbs
+
+```
+
+Calculate the RMSD of all models to each other (i.e. pairwise RMSD)
+
+```{r}
+rd <- rmsd(pdbs, fit=T)
+range(rd)
+```
+
+and heatmap display 
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+pheatmap(rd)
+```
+
+
+Calculate RMSF - how far apart each amino-acid is across all 5 AlphaFold models
+
+```{r}
+core <- core.find(pdbs)
+core.inds <- print(core, vol=0.5)
+```
+
+```{r}
+xyz <- pdbfit(pdbs, core.inds, outpath="corefit_structures")
+```
+
+
+```{r}
+rf <- rmsf(pdbs$xyz)
+plot.bio3d(rf)
+```
+
+### Residue conservation
+
+```{r}
+aln_file <- list.files(path="HIV_monomer_94b5b",
+                       pattern=".a3m$",
+                        full.names = TRUE)
+aln_file
+```
+
+```{r}
+aln <- read.fasta(aln_file[1], to.upper = TRUE)
+```
+
+```{r}
+dim(aln$ali)
+```
+
+We can score residue conservation in the alignment with the `conserv()`
+```{r}
+sim <- conserv(aln)
+```
+
+Plot this conservation result
+
+```{r}
+plotb3(sim, typ="h", ylab="Conservation Score")
+```
+
+```{r}
+con <-  consensus(aln, cutoff = 0.9)
+con$seq
+```
+
+For a final visualization of these functionally important sites we can map this conservation score to the Occupancy column of a PDB file for viewing in molecular viewer programs such as Mol*, PyMol, VMD, chimera etc.
+```{r}
+m1.pdb <- read.pdb(pdb_files[1])
+#(code wont run) occ <- vec2resno(c(sim[1:99], sim[1:99]), m1.pdb$atom$resno)
+write.pdb(m1.pdb, file="m1_conserv.pdb")
+```
+
+
+### AF scores (pLDDT & PAE score plots)
+
+The pLDDT scores are stored in the PDB models "B-factor" col and in a separate JSON format file in the results directory. We can use either: 
+```{r}
+plotb3(pdbs$b[1,], typ="l", lwd=2, sse=pdbs)
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="darkgreen")
+points(pdbs$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
+
+
+## 2. HIV_PR Dimer
+
+```{r}
+pdb_files2 <- list.files(path="HIV_dimer_23119/",
+           full.names = T,
+           pattern=".pdb")
+```
+
+```{r}
+library(bio3d)
+
+pdbs2 <- pdbaln(pdb_files2, fit = TRUE, exefile="msa")
+pdbs2
+
+```
+
+### RMSD
+
+```{r}
+rd2 <- rmsd(pdbs2, fit=T)
+range(rd2)
+```
+
+and heatmap display 
+
+```{r}
+library(pheatmap)
+
+colnames(rd2) <- paste0("m",1:5)
+rownames(rd2) <- paste0("m",1:5)
+pheatmap(rd2)
+```
+
+### RMSF
+
+```{r}
+rf2 <- rmsf(pdbs2$xyz)
+plot.bio3d(rf2)
+```
+
+### Residue Conservation
+
+```{r}
+aln_file2 <- list.files(path="HIV_dimer_23119", ,
+                       pattern=".a3m$",
+                        full.names = TRUE)
+aln_file2
+```
+
+```{r}
+aln2 <- read.fasta(aln_file2[1], to.upper = TRUE)
+```
+
+```{r}
+dim(aln2$ali)
+```
+
+We can score residue conservation in the alignment with the `conserv()`
+```{r}
+sim2 <- conserv(aln2)
+```
+
+Plot this conservation result
+
+```{r}
+plot(sim2, typ="h", ylab="Conservation Score of Dimer")
+```
+
+```{r}
+con2 <-  consensus(aln2, cutoff = 0.88)
+con2$seq
+```
+
+### AF scores (pLDDT & PAE score plots)
+
+```{r}
+plotb3(pdbs2$b[1,], typ="l", lwd=2, sse=pdbs2)
+points(pdbs2$b[2,], typ="l", col="red")
+points(pdbs2$b[3,], typ="l", col="blue")
+points(pdbs2$b[4,], typ="l", col="darkgreen")
+points(pdbs2$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
+
+
+## 3. My Find-A-Gene Sequence
+
+### Read AF models
+```{r}
+pdb_files3 <- list.files(path="test_23119",
+                         full.names = T,
+                         pattern = ".pdb")
+
+pdbs3 <- pdbaln(pdb_files3, fit = T, exefile = "msa")
+pdbs3
+```
+
+### RMSD
+
+```{r}
+rd3 <- rmsd(pdbs3, fit = T)
+range(rd3)
+```
+
+```{r}
+colnames(rd3) <- paste0("m", 1:5)
+rownames(rd3) <- paste0("m", 1:5)
+pheatmap(rd3)
+```
+
+
+### RMSF
+
+```{r}
+rf3 <- rmsf(pdbs3$xyz)
+plot.bio3d(rf3)
+```
+
+### Residue Conservation
+
+```{r}
+aln_file3 <-  list.files(path = "test_23119",
+                          pattern=".a3m$",
+                          full.names = TRUE)
+aln_file3
+```
+
+```{r}
+aln3 <- read.fasta(aln_file3[1], to.upper = TRUE)
+sims3 <- conserv(aln3)
+plot(sims3, typ = "h")
+```
+
+```{r}
+con3 <- consensus(aln3, cutoff = 0.86)
+con3$seq
+```
+
+### AF scores (pLDDT & PAE score plots)
+
+```{r}
+plotb3(pdbs3$b[1,], typ="l", lwd=2, sse=pdbs3)
+points(pdbs3$b[2,], typ="l", col="red")
+points(pdbs3$b[3,], typ="l", col="blue")
+points(pdbs3$b[4,], typ="l", col="darkgreen")
+points(pdbs3$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
+
+
+

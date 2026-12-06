@@ -1,0 +1,115 @@
+---
+title: "Class 15 Part II: Using AWS Instances"
+author: "Franchesca Lim (TSN: 200099296)"
+format: pdf
+---
+## Sections 1-8, on Terminal
+
+> Q1. What does the star character accomplish in gunzip *.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!
+
+Wild card, meaning that this command can pull any file that matches with ".faa.gz".
+
+> Q2. How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…
+
+57055 sequences 
+
+> Q3. What happens if you run the above head command without the > mm-first.fa part?
+
+The first 11 lines of mouse.1.protein.faa are displayed directly in the terminal. They are not saved into a new file.
+
+> Q4. What happens if you were to use two ‘>’ symbols (i.e. >> mm-first.fa)?
+
+The output is appended to the end of mm-first.fa rather than overwriting its existing contents. 
+
+You can do less mm-first.fa to see the contents of that file (or more mm-first.fa). Type space-bar to move down and ‘q’ to get out of paging mode.
+Make sure you have run the correct command above with the one ‘>’ symbol so you only have two sequences in your new file.
+
+> Q5. How would you determine how many sequences are in the mm-second.fa file?
+
+Use grep -c ">" to count the number of FASTA header lines.
+
+
+## Section 9: Analyze your results in R
+
+>Q6. From reading your results into R, how many alignments did we generate statistics for in total?
+
+```{r}
+# Read the BLAST results
+res <- read.delim("mm-second.x.zebrafish.tsv",
+                  header = FALSE)
+
+# Assign column names
+colnames(res) <- c("qseqid", "sseqid", "pident",
+                   "length", "mismatch", "gapopen",
+                   "qstart", "qend", "sstart",
+                   "send", "evalue", "bitscore")
+
+# Count total alignments
+nrow(res)
+```
+The number of alignments, total, is 52447.
+
+
+> Q7. Using the ggplot2 package make a histogram of the bitscore values. What do you notice here? Recall that larger bitscores are better. What are the 6 number summary statistics of these bitscore values?
+
+```{r}
+library(ggplot2)
+
+ggplot(res, aes(x = bitscore)) +
+  geom_histogram(bins = 30) +
+  labs(
+    title = "Distribution of BLAST Bitscores",
+    x = "Bitscore",
+    y = "Frequency"
+  )
+```
+The higher bitscores are associated with stronger sequence alignments, and are generally more significant. In this case, the strongest (or better) sequence alignments have a bitscore around 250 (maybe slightly less).
+
+
+```{r}
+summary(res$bitscore)
+```
+
+>Q8. From a new plot determine if there is a straightforward relationship between percent identity (pident) and bitscore (bitscore) for the alignments we generated (i.e. a plot of pident vs bitscore)?
+
+```{r}
+ggplot(res, aes(x = pident, y = bitscore)) +
+  geom_point(alpha=0.09) +
+  labs(
+    title = "Percent Identity vs. Bitscore",
+    x = "Percent Identity",
+    y = "Bitscore"
+  )
+```
+There is a relationship between percent identity and bitscore, but it is not a straightforward one-to-one relationship. Although higher percent identity can contribute to a higher bitscore, bitscores also depend on the length of the alignment. Therefore, two alignments with similar percent identities can have different bitscores.
+
+
+>Q9. Finally, generate the following plot with associated trend line?
+Hint: The “alignment length” is in the length column. You could also estimate it from qend - qstart; why are these two not quite the same?
+
+```{r}
+ggplot(res, aes(x = pident * length, y = bitscore)) +
+  geom_point(alpha=0.09) +
+  geom_smooth(method = "lm") +
+  labs(
+    title = "Bitscore vs. Percent Identity × Alignment Length",
+    x = "Percent Identity × Alignment Length",
+    y = "Bitscore"
+  )
+```
+
+>Q10. Can you generate a similar plot with -log(evalue) on the y-axis? Why do we typically work with -log values in this case? Note that an E-value of exactly 0 gives Inf here, so those points will be dropped from your plot.
+
+```{r}
+ggplot(res, aes(x = pident * length, y = -log(evalue))) +
+  geom_point(alpha=0.09) +
+  geom_smooth(method = "lm") +
+  labs(
+    title = "Alignment Score vs. -log(E-value)",
+    x = "Percent Identity × Alignment Length",
+    y = "-log(E-value)"
+  )
+```
+Negative logarithmic values are used because BLAST E-values can be extremely small. Taking the negative natural logarithm makes these small values easier to visualize and compare.
+A smaller E-value corresponds to a larger -log(E-value), indicating a more statistically significant alignment. Therefore, we generally expect a positive relationship between alignment length multiplied by percent identity and -log(E-value).
+

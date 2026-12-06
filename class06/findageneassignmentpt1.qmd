@@ -1,0 +1,203 @@
+---
+title: "Find a Gene Assignment (Pt.1)"
+author: "Franchesca Lim (TSN: 200099296) (email: f2lim@ucsd.edu)"
+format: pdf
+editor: visual
+---
+
+> **Q1** Tell me the name of a protein you are interested in. Include the species, accession number and known function. This can be a human protein or a protein from any other species as long as it's function is known.
+
+The protein I wanted to focus on for this project is called the **UDP-glucose 6-dehydrogenase (Symbol: UGDH)** in **domestic felines (Felis catus)**, which causes . In the **RefSeq** database, the accession number is **XP_003985479.1**. According to NCBI, it is involved in NAD binding, and in glycosaminoglycan biosyntetic process. UGDH is also correlated to chondrodysplasia in cats, also known as the "Munchkin cat" phenotype.
+
+> **Q2** Perform a BLAST search against a DNA database, such as a database consisting of genomic DNA or ESTs. The BLAST server can be at NCBI or elsewhere. Include details of the BLAST method used, database searched and any limits applied (e.g. Organism).
+
+For my BLAST method, I used the **BLASTp** search under NCBI. In the search, I used the accession number from the previous question, and searched it under **refseq_protein** database. The rest of the search **parameters remained in their default** settings. I filtered the search specifically to **Canis lupus**, or wolves, to check for homologs in the protein **(Taxid: 9612)**.
+
+**Chosen match**: Accession XP_025292804.1, a 494 base pair clone from *Canis lupus dingo*. This result yields a 99.60% Percent Identity, and 100% Query Coverage. See below for alignment details.
+
+![Search Results](searchwolf.png) ![Graphic of Sequences](graphicswolf.png) ![Alignments from BLASTp Search](alignmentswolf.png)
+
+**Alignment details**
+
+Query: UDP-glucose 6-dehydrogenase \[Felis catus\] Query ID: XP_003985479.1 Length: 494
+
+'\>UDP-glucose 6-dehydrogenase \[Canis lupus dingo\] Sequence ID: XP_025292804.1 Length: 494'
+
+Range 1: 1 to 494
+
+Score:1023 bits(2644), Expect:0.0, Method:Compositional matrix adjust., Identities:492/494(99%), Positives:494/494(100%), Gaps:0/494(0%)
+
+Query 1 MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 60 MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV Sbjct 1 MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 60
+
+Query 61 VESCRGKNLFFSTDIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 120 VESCRGKNLFFST+IDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS Sbjct 61 VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 120
+
+Query 121 HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 180 HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI Sbjct 121 HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 180
+
+Query 181 GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 240 GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL Sbjct 181 GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 240
+
+Query 241 CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 300 CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW Sbjct 241 CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 300
+
+Query 301 QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 360 QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE Sbjct 301 QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 360
+
+Query 361 GAHLHIYDPKVPREQIVVDLSHPGVSEDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 420 GAHLHIYDPKVPREQIVVDLSHPGVS+DDQVSRLVTISKDPYEACDGAHAVVICTEWDMF Sbjct 361 GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 420
+
+Query 421 KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 480 KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP Sbjct 421 KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 480
+
+Query 481 KFSLQDPPNKKPRV 494 KFSLQDPPNKKPRV Sbjct 481 KFSLQDPPNKKPRV 494
+
+
+
+> **Q3** Gather information about this “novel” protein. At a minimum, show me the protein sequence of the “novel” protein as displayed in your BLAST results from \[Q2\] as FASTA format (you can copy and paste the aligned sequence subject lines from your BLAST result page if necessary) or translate your novel DNA sequence using a tool called EMBOSS Transeq at the EBI.
+
+**Name of Protein:** UDP-glucose 6-dehydrogenase 
+**Derived Species:** Canis lupus dingo
+
+**Chosen sequence:**
+
+"\>XP_025292804.1 UDP-glucose 6-dehydrogenase \[Canis lupus dingo\] MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEVVESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNSHGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLIGGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISALCEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYWQQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDEGAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMFKELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIPKFSLQDPPNKKPRV"
+
+> **Q4** Prove that this gene, and its corresponding protein, are novel. For the purposes of this project, “novel” is defined as follows. Take the protein sequence (your answer to \[Q3\]), and use it as a query in a blastp search of the nr database at NCBI.
+
+After pasting the FASTA sequences into the **BLASTp** search engine, within the **nr database**, the top hit turned out to be UDP-glucose 6-dehydrogenase isoform from Vulpes vulpes (red foxes). 
+Although the percent identity is 100%, the top hit gene still comes from a different species, other than canis lupus dingo. See additional screenshots below for top hits and selected alignment details:
+
+![](foxsearch.png)
+
+![](foxresults.png)
+
+![](foxalignments.png)
+
+> **Q5** Generate a multiple sequence alignment with your novel protein, your original query protein, and a group of other members of this family from different species. A typical number of proteins to use in a multiple sequence alignment for this assignment purpose is a minimum of 5 and a maximum of 20 - although the exact number is up to you. Include the multiple sequence alignment in your report. Use Courier font with a size appropriate to fit page width.
+
+**Alignment**:
+
+```         
+CLUSTAL W (1.81) multiple sequence alignment  
+
+NineBandedArmadillo          MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+DomesticCat                  MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+BrownBear                    MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+NorthAmericanRiverOtter      MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSSTLPIYEPGLKEV 
+RedFox                       MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+PolarBear                    MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+HawaiianMonkSeal             MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+StellarSeaLion               MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV 
+CaliforniaSeaLion                   MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEV                              ***********************************************.************  NineBandedArmadillo          VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+DomesticCat                  VESCRGKNLFFSTDIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+BrownBear                    VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS NorthAmericanRiverOtter     
+VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+RedFox                       VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+PolarBear                    VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+HawaiianMonkSeal             VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+StellarSeaLion               VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS 
+CaliforniaSeaLion                   VESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNS                              *************:**********************************************  NineBandedArmadillo          HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 
+DomesticCat                  HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 
+BrownBear                    HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI NorthAmericanRiverOtter      HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 
+RedFox                       HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 
+PolarBear                    HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLI 
+HawaiianMonkSeal             HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLRNPDRVLI 
+StellarSeaLion               HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLRNPDRVLI 
+CaliforniaSeaLion                  HGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLRNPDRVLI                              ****************************************************.*******  NineBandedArmadillo          GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL
+DomesticCat                  GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 
+BrownBear                    GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLVANAFLAQRISSINSISAL NorthAmericanRiverOtter      GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 
+RedFox                       GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 
+PolarBear                    GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 
+HawaiianMonkSeal             GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 
+StellarSeaLion               GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL 
+CaliforniaSeaLion                   GGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISAL                              *****************************************.******************  NineBandedArmadillo          CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+DomesticCat                  CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+BrownBear                    CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW NorthAmericanRiverOtter      CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+RedFox                       CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+PolarBear                    CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+HawaiianMonkSeal             CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+StellarSeaLion               CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW 
+CaliforniaSeaLion                   CEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYW                              ************************************************************  NineBandedArmadillo          QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+DomesticCat                  QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+BrownBear                    QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE NorthAmericanRiverOtter      QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+RedFox                       QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+PolarBear                    QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+HawaiianMonkSeal             QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+StellarSeaLion               QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE 
+CaliforniaSeaLion                   QQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDE                              ************************************************************  NineBandedArmadillo          GAHLHVYDPKVPREQIVVDLSHPGVSEDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+DomesticCat                  GAHLHIYDPKVPREQIVVDLSHPGVSEDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+BrownBear                    GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF NorthAmericanRiverOtter      GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+RedFox                       GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+PolarBear                    GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+HawaiianMonkSeal             GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+StellarSeaLion               GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF 
+CaliforniaSeaLion                   GAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMF                              *****:********************:*********************************  NineBandedArmadillo          KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+DomesticCat                  KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+BrownBear                    KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP NorthAmericanRiverOtter      KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+RedFox                       KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+PolarBear                    KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+HawaiianMonkSeal             KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+StellarSeaLion               KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP 
+CaliforniaSeaLion                   KELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIP                              ************************************************************  NineBandedArmadillo          KFSLQDPPNKKPKV 
+DomesticCat                  KFSLQDPPNKKPRV 
+BrownBear                    KFSLQDPPNKKPRV 
+NorthAmericanRiverOtter      KFSLQDPPNKKPRV 
+RedFox                       KFSLQDPPNKKPRV 
+PolarBear                    KFSLQDPPNKKPRV 
+HawaiianMonkSeal             KFSLQDPPNKKPRV 
+StellarSeaLion               KFSLQDPPNKKPRV 
+CaliforniaSeaLion            KFSLQDPPNKKPRV                              ************.*
+```
+
+> **Q6** Create a phylogenetic tree, using either a parsimony or distance-based approach. Bootstrapping and tree rooting are optional. Use “simple phylogeny” online from the EBI or any respected phylogeny program (such as MEGA, PAUP, or Phylip). Paste an image of your Cladogram or tree output in your report.
+
+Using MEGA to construct phylogentic tree ...
+![Phylogenetic Tree of Alignments](phylotree.png)
+
+>**Q7** Generate a sequence identity based heatmap of your aligned sequences using R.
+If necessary convert your sequence alignment to the ubiquitous FASTA format (Seaview can read in clustal format and “Save as” FASTA format for example). Read this FASTA format alignment into R with the help of functions in the Bio3D package. Calculate a sequence identity matrix (again using a function within the Bio3D package). Then generate a heatmap plot and add to your report. Do make sure your labels are visible and not cut at the figure margins.
+
+```{r}
+library(bio3d)
+
+alignment <- read.fasta("muscle-I20261127-050834-0706-35121068-p1m.aln-fasta")
+```
+
+```{r}
+identity <- seqidentity(alignment)
+round(identity, 2)
+```
+
+```{r}
+heatmap(identity)
+```
+
+>**Q8** Using R/Bio3D (or an online blast server if you prefer), search the main protein structure database for the most similar atomic resolution structures to your aligned sequences.
+List the top 3 unique hits (i.e. not hits representing different chains from the same
+structure) along with their Evalue and sequence identity to your query. Please also add annotation details of these structures. For example include the annotation terms PDB identifier (structureId), Method used to solve the structure (experimentalTechnique),
+resolution (resolution), and source organism (source).
+
+```{r}
+library(bio3d)
+
+con <- consensus(alignment)
+
+con2 <- paste0(con$seq, collapse="")
+con2
+```
+
+```{r}
+blastpdb <- blast.pdb("MFEIKKICCIGAGYVGGPTCSVIAHMCPEIRVTVVDVNESRINAWNSPTLPIYEPGLKEVVESCRGKNLFFSTNIDDAIKEADLVFISVNTPTKTYGMGKGRAADLKYIEACARRIVQNSHGYKIVTEKSTVPVRAAESIRRIFDANTKPNLNLQVLSNPEFLAEGTAIKDLKNPDRVLIGGDETPEGQRAVQALCAVYEHWVPREKILTTNTWSSELSKLAANAFLAQRISSINSISALCEATGADVEEVATAIGMDQRIGNKFLKASVGFGGSCFQKDVLNLVYLCEALNLPEVARYWQQVIDMNDYQRRRFASRIIDSLFNTVTDKKIAILGFAFKKDTGDTRESSSIYISKYLMDEGAHLHIYDPKVPREQIVVDLSHPGVSQDDQVSRLVTISKDPYEACDGAHAVVICTEWDMFKELDYERIHKKMLKPAFIFDGRRVLDGLHNELQTIGFQIETIGKKVSSKRIPYAPSGEIPKFSLQDPPNKKPRV", time.out = 30)
+```
+
+```{r}
+library(bio3d)
+
+top3_ids <- c("3PRJ_A", "5VR8_A", "4EDF_A")
+
+
+anno <- pdb.annotate(top3_ids)
+
+
+unique_anno <- anno[!duplicated(anno$structureId), 
+                    c("structureId", "experimentalTechnique", "resolution", "source")]
+
+print(unique_anno)
+
+```
+
+
