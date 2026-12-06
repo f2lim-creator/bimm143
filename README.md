@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 # bimm143# BIMM143: Bioinformatics class
+=======
+>>>>>>> 3b2de47c786db2c59a1a800b993fb6fc6c6f4cec
 # BIMM143: Bioinformatics class
 
 This repo is for my bioinformatics class. git config --global user.email "[you\@example.com](mailto:you@example.com){.email}" git config --global user.name "Your Name"
